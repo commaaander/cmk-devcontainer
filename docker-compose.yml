@@ -1,0 +1,23 @@
+services:
+
+  checkmk:
+    hostname: checkmk
+    image: cmkdev-checkmk:dev
+    build:
+      context: ./checkmk/
+      dockerfile: Dockerfile
+      args:
+        CHECKMK_VERSION: ${CHECKMK_VERSION:-latest}
+        CHECKMK_PASSWORD: ${CHECKMK_PASSWORD:-cmkadmin}
+    ports: 
+      - "5000:5000"
+      - "8000:8000"
+
+
+
+  testhost:
+    hostname: testhost
+    image: cmkdev-testhost:dev
+    build:
+      context: ./testhost/
+      dockerfile: Dockerfile

@@ -1,0 +1,8 @@
+ARG CHECKMK_VERSION
+
+FROM checkmk/check-mk-cloud:${CHECKMK_VERSION}
+
+ARG CHECKMK_PASSWORD
+ENV CMK_PASSWORD=${CHECKMK_PASSWORD}
+
+RUN /docker-entrypoint.sh /bin/true
